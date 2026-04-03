@@ -3,7 +3,7 @@ Summary:	Analyzes and losslessly adjusts MP3 files to a specified target volume
 Summary(pl.UTF-8):	Analiza i bezstratne dostrojenie plików MP3 do zadanej głośności
 Name:		mp3gain
 Version:	1.5.2
-Release:	1
+Release:	2
 License:	LGPL
 Group:		Applications/Sound
 Source0:	http://dl.sourceforge.net/mp3gain/%{name}-%(echo %{version} | tr . _)%{subver}-src.zip
