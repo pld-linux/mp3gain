@@ -1,15 +1,17 @@
-%define	subver	_r2
 Summary:	Analyzes and losslessly adjusts MP3 files to a specified target volume
 Summary(pl.UTF-8):	Analiza i bezstratne dostrojenie plików MP3 do zadanej głośności
 Name:		mp3gain
-Version:	1.5.2
-Release:	2
+Version:	1.6.2
+Release:	1
 License:	LGPL
 Group:		Applications/Sound
-Source0:	http://dl.sourceforge.net/mp3gain/%{name}-%(echo %{version} | tr . _)%{subver}-src.zip
-# Source0-md5:	b8e429f3225cc298c5d13d31afd050b6
+Source0:	https://downloads.sourceforge.net/mp3gain/%{name}-%(echo %{version} | tr . _)-src.zip
+# Source0-md5:	013551d985f517d9f0d767ee51366f1b
 Patch0:		%{name}-Makefile.patch
-URL:		http://mp3gain.sourceforge.net/
+# CVE-2018-10777, CVE-2019-18359, CVE-2023-49356; from Debian/openSUSE
+Patch1:		%{name}-security.patch
+URL:		https://mp3gain.sourceforge.net/
+BuildRequires:	libmpg123-devel
 BuildRequires:	unzip
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -28,6 +30,7 @@ tak naprawdę plik brzmi dla ludzkiego ucha.
 %prep
 %setup -q -c
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %{__make} \
